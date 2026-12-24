@@ -1,0 +1,12 @@
+# Use with: docker compose -f docker-compose.yml -f docker-compose.test.yml up -d
+# Exposes Postgres, Redis, and product-service (for gateway-bypass test) locally for tests/e2e.test.js.
+services:
+  postgres:
+    ports:
+      - "5432:5432"
+  redis:
+    ports:
+      - "6379:6379"
+  product-service:
+    ports:
+      - "3002:3002"
