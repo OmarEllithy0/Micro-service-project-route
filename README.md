@@ -38,11 +38,33 @@ docker compose up --build
 Open **http://localhost:8080**. Admin demo account: `admin@shop.local` / `admin123`.
 
 Only the gateway is exposed. To run the tests against the compose stack, also expose Postgres/Redis
-(e.g. a `docker-compose.override.yml` mapping `5432:5432` and `6379:6379`) then:
+(via `docker-compose.test.yml`) then:
 
 ```bash
+docker compose -f docker-compose.yml -f docker-compose.test.yml up -d --build
 ./scripts/test.sh
 ```
+
+## Run on Kubernetes (kind / local cluster)
+
+All Kubernetes manifests live in `k8s/` (Namespace `microshop`, ConfigMaps, Secret, Postgres & Redis
+StatefulSets with PVCs, 2-replica Deployments + Services for all 5 microservices with readiness/liveness
+probes and resource limits, HorizontalPodAutoscalers, and `kustomization.yaml`).
+
+Quick deploy on Windows (PowerShell) or Linux/macOS:
+
+```powershell
+# Windows PowerShell
+.\scripts\k8s-deploy.ps1
+```
+
+```bash
+# Linux / macOS
+./scripts/k8s-deploy.sh
+```
+
+Open **http://localhost:8080** (mapped via `k8s/kind-config.yaml` from NodePort `30080`).
+Check status with `kubectl -n microshop get all,pvc,hpa`.
 
 ## Run without Docker
 
