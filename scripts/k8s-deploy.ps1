@@ -26,6 +26,13 @@ kind load docker-image --name $ClusterName `
     microshop/order-service:latest `
     microshop/notification-service:latest
 
+Write-Host "Installing metrics-server (required for HPA)..." -ForegroundColor Cyan
+kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+$msArgs = kubectl -n kube-system get deployment metrics-server -o jsonpath='{.spec.template.spec.containers[0].args}'
+if ($msArgs -notmatch '--kubelet-insecure-tls') {
+    kubectl -n kube-system patch deployment metrics-server --type=json -p '[{\"op\":\"add\",\"path\":\"/spec/template/spec/containers/0/args/-\",\"value\":\"--kubelet-insecure-tls\"}]'
+}
+
 Write-Host "Applying Kubernetes manifests..." -ForegroundColor Cyan
 kubectl apply -k k8s/
 

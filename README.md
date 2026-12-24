@@ -66,6 +66,8 @@ Quick deploy on Windows (PowerShell) or Linux/macOS:
 Open **http://localhost:8080** (mapped via `k8s/kind-config.yaml` from NodePort `30080`).
 Check status with `kubectl -n microshop get all,pvc,hpa`.
 
+> **Security note:** `k8s/02-secret.yaml` contains default credentials and secrets for local development only. Replace them (or use a secret manager such as Sealed Secrets / External Secrets) before any non-local or production deployment.
+
 ## Run without Docker
 
 Needs Node 20+, PostgreSQL 14+ binaries and `redis-server` on the PATH (run as a non-root user):
